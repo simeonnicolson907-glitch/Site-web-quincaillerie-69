@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quincaillerie 69 - Materyèl Konstriksyon, Zouti, Plonbri, Penti & Pòt</title>
+    <style>
+        :root {
+            --primary: #e67e22;
+            --dark: #1a1a1a;
+            --light: #f4f4f4;
+            --white: #ffffff;
+            --accent: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Logo 69 */
+        header {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-svg {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .logo-text h1 {
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            font-size: 0.72rem;
+            color: #ccc;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-select {
+            background-color: #2c2c2c;
+            color: white;
+            border: 1px solid var(--primary);
+            padding: 8px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cart-btn:hover {
+            background-color: #d35400;
+        }
+
+        /* Hero Video Section */
+        .hero {
+            position: relative;
+            height: 75vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.7rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+        }
+
+        .btn-main {
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.04);
+            background-color: #d35400;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 2.1rem;
+            color: var(--dark);
+            border-bottom: 4px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 2px solid var(--dark);
+            background: transparent;
+            color: var(--dark);
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .product-info {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-category {
+            font-size: 0.78rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .product-title {
+            font-size: 1.12rem;
+            margin: 6px 0;
+            color: var(--dark);
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .add-btn {
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn:hover {
+            background-color: var(--primary);
+        }
+
+        /* Order Section */
+        .order-section {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 35px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #219150;
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 28px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .close-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .remove-item {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: #ccc;
+            text-align: center;
+            padding: 30px 5%;
+            margin-top: 50px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero-content h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#akey" class="logo-container">
+            <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="46" fill="#e67e22" stroke="#ffffff" stroke-width="4"/>
+                <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#1a1a1a" font-size="42" font-weight="900" font-family="Arial, sans-serif">69</text>
+            </svg>
+            <div class="logo-text">
+                <h1>QUINCAILLERIE 69</h1>
+                <span data-i18n="slogan">Kalite • Solidite • Sèvis Rapid</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#akey" data-i18n="navHome">Akèy</a></li>
+                <li><a href="#pwodwi" data-i18n="navProducts">Pwodwi nou yo</a></li>
+                <li><a href="#komande" data-i18n="navOrder">Kòmande / Ekri nou</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="ht">🇭🇹 Kreyòl</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <button class="cart-btn" onclick="openCart()">
+                🛒 <span data-i18n="cartBtn">Panye</span> (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <div id="akey" class="hero">
+        <video autoplay muted loop playsinline poster="9001.jpg">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-construction-worker-working-on-a-wall-43477-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 data-i18n="heroTitle">Byenveni nan Quincaillerie 69</h2>
+            <p data-i18n="heroDesc">Bwa, tòl, fèy metalik, zouti, plonbri, rakò PVC, penti, fil, akseswa ak pòt solid pou tout pwojè konstriksyon ak amenajman w yo.</p>
+            <a href="#pwodwi" class="btn-main" data-i18n="heroBtn">Wè tout pwodwi yo</a>
+        </div>
+    </div>
+
+    <section id="pwodwi">
+        <div class="section-title">
+            <h2 data-i18n="catalogTitle">Katalòg Pwodwi Nou Yo</h2>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all', this)" data-i18n="catAll">Tout</button>
+            <button class="filter-btn" onclick="filterProducts('bwa-konstriksyon', this)" data-i18n="catWood">Bwa & Konstriksyon</button>
+            <button class="filter-btn" onclick="filterProducts('tol-metal', this)" data-i18n="catMetal">Tòl & Metal</button>
+            <button class="filter-btn" onclick="filterProducts('zouti', this)" data-i18n="catTools">Zouti</button>
+            <button class="filter-btn" onclick="filterProducts('plonbri', this)" data-i18n="catPlumbing">Plonbri & PVC</button>
+            <button class="filter-btn" onclick="filterProducts('penti', this)" data-i18n="catPaint">Penti</button>
+            <button class="filter-btn" onclick="filterProducts('fil-akseswa', this)" data-i18n="catWire">Fil & Akseswa</button>
+            <button class="filter-btn" onclick="filterProducts('pot', this)" data-i18n="catDoors">Pòt</button>
+        </div>
+
+        <div class="products-grid" id="products-container"></div>
+    </section>
+
+    <section id="komande">
+        <div class="section-title">
+            <h2 data-i18n="orderTitle">Ekri nou pou fè yon Kòmand</h2>
+        </div>
+
+        <div class="order-section">
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label data-i18n="lblCountry">Nan ki peyi ou ye?</label>
+                    <select id="clientCountry" onchange="autoSelectLanguageByCountry(this.value)" required>
+                        <option value="Ayiti">🇭🇹 Ayiti (Haiti)</option>
+                        <option value="Etazini">🇺🇸 Etazini (USA)</option>
+                        <option value="Repiblik Dominikèn">🇩🇴 Repiblik Dominikèn</option>
+                        <option value="Kanada">🇨🇦 Kanada (Canada)</option>
+                        <option value="Lafrans">🇫🇷 Lafrans (France)</option>
+                        <option value="Lòt Peyi">🌍 Lòt Peyi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lblName">Non Konplè:</label>
+                    <input type="text" id="clientName" placeholder="Egz: Jean Baptiste" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lblPhone">Nimewo Telefòn / WhatsApp:</label>
+                    <input type="tel" id="clientPhone" placeholder="Egz: +509 3441-9717" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lblAddress">Adrès Livrezon:</label>
+                    <input type="text" id="clientAddress" placeholder="Egz: Delmas 33, Pòtoprens" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lblMsg">Lis pwodwi ou vle kòmande oswa mesaj ou:</label>
+                    <textarea id="clientMessage" rows="5" placeholder="Ekri kòmand ou la..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" data-i18n="btnSubmit">Voye Kòmand lan sou WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 <span data-i18n="cartModalTitle">Panye w la</span></h3>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cart-items-container">
+                <p data-i18n="cartEmpty">Panye w la vid pou kounya.</p>
+            </div>
+            <div style="margin-top: 20px; border-top: 2px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="submit-btn" style="margin-top: 15px;" onclick="transferCartToForm()" data-i18n="btnConfirmCart">Konfime & Ale nan Fòm Kòmand lan</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Quincaillerie 69</strong> &copy; 2026. Tout dwa rezève.</p>
+        <p>📞 Telefòn / WhatsApp: <a href="https://wa.me/50934419717" target="_blank">+509 3441-9717</a></p>
+        <p>📧 Imèl: <a href="mailto:Simeonnicolson907@gmail.com">Simeonnicolson907@gmail.com</a></p>
+    </footer>
+
+    <script>
+        const translations = {
+            ht: {
+                slogan: "Kalite • Solidite • Sèvis Rapid",
+                navHome: "Akèy",
+                navProducts: "Pwodwi nou yo",
+                navOrder: "Kòmande / Ekri nou",
+                cartBtn: "Panye",
+                heroTitle: "Byenveni nan Quincaillerie 69",
+                heroDesc: "Bwa, tòl, fèy metalik, zouti, plonbri, rakò PVC, penti, fil, akseswa ak pòt solid pou tout pwojè konstriksyon ak amenajman w yo.",
+                heroBtn: "Wè tout pwodwi yo",
+                catalogTitle: "Katalòg Pwodwi Nou Yo",
+                catAll: "Tout",
+                catWood: "Bwa & Konstriksyon",
+                catMetal: "Tòl & Metal",
+                catTools: "Zouti",
+                catPlumbing: "Plonbri & PVC",
+                catPaint: "Penti",
+                catWire: "Fil & Akseswa",
+                catDoors: "Pòt",
+                addBtn: "+ Ajoute",
+                orderTitle: "Ekri nou pou fè yon Kòmand",
+                lblCountry: "Nan ki peyi ou ye?",
+                lblName: "Non Konplè:",
+                lblPhone: "Nimewo Telefòn / WhatsApp:",
+                lblAddress: "Adrès Livrezon:",
+                lblMsg: "Lis pwodwi ou vle kòmande oswa mesaj ou:",
+                btnSubmit: "Voye Kòmand lan sou WhatsApp",
+                cartModalTitle: "Panye w la",
+                cartEmpty: "Panye w la vid pou kounya.",
+                btnConfirmCart: "Konfime & Ale nan Fòm Kòmand lan"
+            },
+            fr: {
+                slogan: "Qualité • Solidité • Service Rapide",
+                navHome: "Accueil",
+                navProducts: "Nos produits",
+                navOrder: "Commander / Écrire",
+                cartBtn: "Panier",
+                heroTitle: "Bienvenue chez Quincaillerie 69",
+                heroDesc: "Bois, tôles, feuilles métalliques, outils, plomberie, raccords PVC, peinture, fils, accessoires et portes solides pour tous vos projets.",
+                heroBtn: "Voir tous les produits",
+                catalogTitle: "Notre Catalogue de Produits",
+                catAll: "Tout",
+                catWood: "Bois & Construction",
+                catMetal: "Tôles & Métal",
+                catTools: "Outils",
+                catPlumbing: "Plomberie & PVC",
+                catPaint: "Peinture",
+                catWire: "Fils & Accessoires",
+                catDoors: "Portes",
+                addBtn: "+ Ajouter",
+                orderTitle: "Écrivez-nous pour passer une Commande",
+                lblCountry: "Dans quel pays êtes-vous ?",
+                lblName: "Nom Complet :",
+                lblPhone: "Numéro de Téléphone / WhatsApp :",
+                lblAddress: "Adresse de Livraison :",
+                lblMsg: "Liste des produits à commander ou message :",
+                btnSubmit: "Envoyer la Commande sur WhatsApp",
+                cartModalTitle: "Votre Panier",
+                cartEmpty: "Votre panier est vide pour l'instant.",
+                btnConfirmCart: "Confirmer & Aller au Formulaire"
+            },
+            en: {
+                slogan: "Quality • Strength • Fast Service",
+                navHome: "Home",
+                navProducts: "Products",
+                navOrder: "Order / Contact",
+                cartBtn: "Cart",
+                heroTitle: "Welcome to Quincaillerie 69",
+                heroDesc: "Lumber, roofing sheets, steel plates, tools, plumbing, PVC fittings, paint, wire, accessories, and solid doors for all your building projects.",
+                heroBtn: "View all products",
+                catalogTitle: "Our Product Catalog",
+                catAll: "All",
+                catWood: "Wood & Lumber",
+                catMetal: "Roofing & Metal",
+                catTools: "Tools",
+                catPlumbing: "Plumbing & PVC",
+                catPaint: "Paint",
+                catWire: "Wire & Accessories",
+                catDoors: "Doors",
+                addBtn: "+ Add",
+                orderTitle: "Contact Us to Place an Order",
+                lblCountry: "Which country are you in?",
+                lblName: "Full Name:",
+                lblPhone: "Phone / WhatsApp Number:",
+                lblAddress: "Delivery Address:",
+                lblMsg: "List of products to order or your message:",
+                btnSubmit: "Send Order on WhatsApp",
+                cartModalTitle: "Your Cart",
+                cartEmpty: "Your cart is currently empty.",
+                btnConfirmCart: "Confirm & Go to Order Form"
+            }
+        };
+
+        let currentLang = "ht";
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('langSelect').value = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+            displayProducts(currentFilteredProducts);
+            updateCartUI();
+        }
+
+        function autoSelectLanguageByCountry(country) {
+            if (country === "Ayiti") {
+                changeLanguage("ht");
+            } else if (country === "Lafrans" || country === "Kanada") {
+                changeLanguage("fr");
+            } else if (country === "Etazini") {
+                changeLanguage("en");
+            }
+        }
+
+        const products = [
+            { id: 1, name: "Pil Bwa Kare Konstriksyon (8974)", category: "bwa-konstriksyon", price: 16.00, desc: "Bwa kare trete ak solid pou estrikti, kofraj ak chapant.", img: "8974.jpg" },
+            { id: 2, name: "Planche / Bwa Koupe (8975)", category: "bwa-konstriksyon", price: 14.50, desc: "Bwa konstriksyon byen koupe, fasil pou travay ak monte.", img: "8975.jpg" },
+            { id: 3, name: "Kle Allen, Pens ak Kle Anglèz (8976)", category: "zouti", price: 29.00, desc: "Zouti manyèl solid pou mekanik, antretyen ak montaj.", img: "8976.jpg" },
+            { id: 4, name: "Mato, Bwòs, Kouto & Sy (8977)", category: "zouti", price: 34.00, desc: "Ansanm zouti pratik pou bòs mason, pent ak teknisyen.", img: "8977.jpg" },
+            { id: 5, name: "Jwèt Tounvis, Douy & Pens (8978)", category: "zouti", price: 42.00, desc: "Kòfrèt zouti ak douy, tounvis ak pens ki reziste.", img: "8978.jpg" },
+            { id: 6, name: "Pèseuz Elektrik & Zouti (8979)", category: "zouti", price: 75.00, desc: "Pèseuz elektrik ak sizo tòl pou pèse, koupe ak fikse.", img: "8979.jpg" },
+            { id: 7, name: "Pak Zouti Konstriksyon (8981)", category: "zouti", price: 68.00, desc: "Seleksyon zouti koupe, mezi ak fikse pou atelye ak chantye.", img: "8981.jpg" },
+            { id: 8, name: "Vann Metalik & Rakò Plonbri (8982)", category: "plonbri", price: 18.50, desc: "Vann ak rakò solid pou kontwole koule dlo ak tiyo.", img: "8982.jpg" },
+            { id: 9, name: "Twalèt Blan Konplè (8987)", category: "plonbri", price: 145.00, desc: "Inite twalèt seramik blan klasik ak tank ak chèz.", img: "8987.jpg" },
+            { id: 10, name: "Tiyo PVC Plizyè Gwosè (8988)", category: "plonbri", price: 15.00, desc: "Tiyo PVC rezistan pou drenaj, evakyasyon ak kanalizasyon.", img: "8988.jpg" },
+            { id: 11, name: "Koud PVC 90° Gri (8989)", category: "plonbri", price: 3.50, desc: "Koud PVC solid pou vire liy tiyo dlo ak drenaj.", img: "8989.jpg" },
+            { id: 12, name: "T / Rakò PVC 3 Sòti (8990)", category: "plonbri", price: 4.50, desc: "Rakò T pou konekte twa branch tiyo PVC fasilman.", img: "8990.jpg" },
+            { id: 13, name: "Koud PVC 45° Gri (8991)", category: "plonbri", price: 3.00, desc: "Koud 45 degre pou devyasyon dlo ki dou nan tiyo PVC.", img: "8991.jpg" },
+            { id: 14, name: "Jwèt Rakò PVC Konplè (8994)", category: "plonbri", price: 12.00, desc: "Plizyè kalite rakò PVC: bouchon, koud, T ak konektè kwa.", img: "8994.jpg" },
+            { id: 15, name: "Bwat Penti Plizyè Koulè & Bwòs (8996)", category: "penti", price: 28.00, desc: "Penti briyan ak koulè vivan pou bwa, metal ak miray.", img: "8996.jpg" },
+            { id: 16, name: "Asòtiman Penti & Kat Koulè (8997)", category: "penti", price: 32.00, desc: "Penti miltikoulè pou andedan ak deyò kay ak bwòs pwofesyonèl.", img: "8997.jpg" },
+            { id: 17, name: "Tòl Galvanize Ondile Ajan (9001)", category: "tol-metal", price: 19.50, desc: "Fèy tòl galvanize klasik ki solid e ki pa wouye fasil.", img: "9001.jpg" },
+            { id: 18, name: "Tòl Vèt Ondile (9002)", category: "tol-metal", price: 22.00, desc: "Fèy tòl vèt ondile ki reziste move tan pou kouvri twati.", img: "9002.jpg" },
+            { id: 19, name: "Pil Tòl Vèt Anba Plastwon (9005)", category: "tol-metal", price: 24.00, desc: "Pakèt tòl vèt pwoteje pou konstriksyon ak estrikti.", img: "9005.jpg" },
+            { id: 20, name: "Fèy Asye / Plak Metal (9003)", category: "tol-metal", price: 45.00, desc: "Plak metal epè ak solid pou soude, estrikti ak fabrikasyon.", img: "9003.jpg" },
+            { id: 21, name: "Gwo Pil Plak Metal Endistriyèl (9004)", category: "tol-metal", price: 85.00, desc: "Fèy asye kalite siperyè disponib an kantite pou gwo pwojè.", img: "9004.jpg" },
+            { id: 22, name: "Woulo Fil Metalik sou Sipò (9008)", category: "fil-akseswa", price: 19.00, desc: "Fil galvanize byen bobine pou mare, kloti ak travay mekanik.", img: "9008.jpg" },
+            { id: 23, name: "Woulo Fil Fè / Bobin Solid (9009)", category: "fil-akseswa", price: 38.00, desc: "Gwo woulo fil metalik rezistan pou konstriksyon ak atelye.", img: "9009.jpg" },
+            { id: 24, name: "Tendeur / Pyès Metalik Galvanize (9010)", category: "fil-akseswa", price: 8.50, desc: "Pyès asye galvanize pou sere fil, kab ak fikse estrikti.", img: "9010.jpg" },
+            { id: 25, name: "Woulo Fil Plizyè Koulè (9011)", category: "fil-akseswa", price: 15.00, desc: "Ansanm woulo fil diferan koulè pou idantifikasyon ak montaj.", img: "9011.jpg" },
+            { id: 26, name: "Pòt An Bwa Modèn (9007)", category: "pot", price: 110.00, desc: "Pòt an bwa lis ak liy orizontal modèn ak manch metalik.", img: "9007.jpg" },
+            { id: 27, name: "Doub Pòt An Bwa ak Ankadreman (9006)", category: "pot", price: 215.00, desc: "Pòt enterè an bwa klè ak ankadreman konplè pou chanm oswa biwo.", img: "9006.jpg" }
+        ];
+
+        let cart = [];
+        let currentFilteredProducts = products;
+
+        function displayProducts(list) {
+            currentFilteredProducts = list;
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            list.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${p.img}" alt="${p.name}">
+                    <div class="product-info">
+                        <div>
+                            <span class="product-category">${p.category}</span>
+                            <h3 class="product-title">${p.name}</h3>
+                            <p class="product-desc">${p.desc}</p>
+                        </div>
+                        <div class="product-footer">
+                            <span class="price">$${p.price.toFixed(2)}</span>
+                            <button class="add-btn" onclick="addToCart(${p.id})">${translations[currentLang].addBtn}</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (category === 'all') {
+                displayProducts(products);
+            } else {
+                displayProducts(products.filter(p => p.category === category));
+            }
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p>${translations[currentLang].cartEmpty}</p>`;
+                totalEl.innerText = '$0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>$${item.price.toFixed(2)}</small>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">X</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            totalEl.innerText = '$' + total.toFixed(2);
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function transferCartToForm() {
+            if (cart.length === 0) {
+                alert(translations[currentLang].cartEmpty);
+                return;
+            }
+            let messageText = "Mwen ta renmen kòmande pwodwi sa yo:\n";
+            let total = 0;
+            cart.forEach(item => {
+                messageText += `- ${item.name} ($${item.price.toFixed(2)})\n`;
+                total += item.price;
+            });
+            messageText += `\nTotal estimatif: $${total.toFixed(2)}`;
+
+            document.getElementById('clientMessage').value = messageText;
+            closeCart();
+            window.location.hash = '#komande';
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const country = document.getElementById('clientCountry').value;
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const address = document.getElementById('clientAddress').value;
+            const msg = document.getElementById('clientMessage').value;
+
+            const text = `Kòmand Quincaillerie 69\nPeyi: ${country}\nNon: ${name}\nTel: ${phone}\nAdrès: ${address}\n\n${msg}`;
+            const whatsappUrl = `https://wa.me/50934419717?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+
+            document.getElementById('orderForm').reset();
+            cart = [];
+            updateCartUI();
+        }
+
+        displayProducts(products);
+    </script>
+</body>
+</html>
